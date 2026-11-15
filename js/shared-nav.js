@@ -226,21 +226,12 @@ const initContactForm = () => {
 
 /**
  * PARALLAX EFFECT ON SCROLL
- * Subtle movement for header elements
+ * Keep portrait layout stable; image transforms conflict with its entrance/hover animations.
  */
 const initParallax = () => {
-    const header = document.querySelector('header');
-    if (!header) return;
-
-    window.addEventListener('scroll', () => {
-        const scrolled = window.pageYOffset;
-        const elements = header.querySelectorAll('.profile-img');
-        
-        elements.forEach((el, index) => {
-            const yPos = scrolled * (0.5 + index * 0.1);
-            el.style.transform = `translateY(${yPos * 0.5}px)`;
-        });
-    });
+    // Profile images use CSS entrance and hover transforms. Applying an inline
+    // scroll transform here overrides those animations and can visually overlap
+    // nearby hero content.
 };
 
 /**

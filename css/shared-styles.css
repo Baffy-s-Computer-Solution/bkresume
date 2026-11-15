@@ -357,11 +357,22 @@ header::after {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 1rem;
+    gap: 1.25rem;
 }
 
 #home .header-content > * {
     animation: none;
+}
+
+#home .profile-img {
+    margin-bottom: 0.75rem;
+    flex: 0 0 auto;
+}
+
+#home h1 {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    text-align: center;
 }
 
 .profile-img {
@@ -395,6 +406,10 @@ header::after {
 .profile-img:hover {
     transform: scale(1.05) translateY(-5px);
     box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+}
+
+#home .profile-img:hover {
+    transform: none;
 }
 
 header h1 {
