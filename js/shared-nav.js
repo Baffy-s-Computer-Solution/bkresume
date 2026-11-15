@@ -314,6 +314,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Mobile menu
     initMobileMenu();
+    initThemeToggle();
     
     // Scroll effects
     createScrollObserver();
@@ -335,6 +336,46 @@ document.addEventListener('DOMContentLoaded', function() {
     
     console.log('Website initialized successfully');
 });
+
+/** Shared light/dark theme control. System preference is used until a choice is saved. */
+const initThemeToggle = () => {
+    const root = document.documentElement;
+    const container = document.querySelector('.navbar-container');
+    if (!container || container.querySelector('.theme-toggle')) return;
+
+    const button = document.createElement('button');
+    button.className = 'theme-toggle';
+    button.type = 'button';
+    button.setAttribute('aria-pressed', 'false');
+    button.innerHTML = '<i class="fas fa-moon" aria-hidden="true"></i><span>Dark</span>';
+    button.setAttribute('aria-label', 'Switch to dark theme');
+
+    const getSavedTheme = () => {
+        try { return localStorage.getItem('bkresume-theme'); } catch (_) { return null; }
+    };
+    const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+    const applyTheme = (theme, save) => {
+        root.dataset.theme = theme;
+        const dark = theme === 'dark';
+        button.innerHTML = dark
+            ? '<i class="fas fa-sun" aria-hidden="true"></i><span>Light</span>'
+            : '<i class="fas fa-moon" aria-hidden="true"></i><span>Dark</span>';
+        button.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} theme`);
+        button.setAttribute('aria-pressed', String(dark));
+        if (save) {
+            try { localStorage.setItem('bkresume-theme', theme); } catch (_) { /* Storage may be unavailable. */ }
+        }
+    };
+
+    applyTheme(getSavedTheme() || (systemTheme.matches ? 'dark' : 'light'), false);
+    button.addEventListener('click', () => applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true));
+    const mobileToggle = container.querySelector('.mobile-toggle');
+    container.insertBefore(button, mobileToggle || null);
+
+    systemTheme.addEventListener?.('change', event => {
+        if (!getSavedTheme()) applyTheme(event.matches ? 'dark' : 'light', false);
+    });
+};
 
 /**
  * HANDLE PAGE VISIBILITY

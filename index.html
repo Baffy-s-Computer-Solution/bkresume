@@ -39,6 +39,16 @@
     
     <!-- Shared Styles -->
     <link rel="stylesheet" href="css/shared-styles.css">
+    <script>
+        (function () {
+            var theme = null;
+            try { theme = localStorage.getItem('bkresume-theme'); } catch (error) {}
+            if (theme !== 'light' && theme !== 'dark') {
+                theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            document.documentElement.dataset.theme = theme;
+        })();
+    </script>
     <script type="application/ld+json">
         {
             "@context": "https://schema.org",
