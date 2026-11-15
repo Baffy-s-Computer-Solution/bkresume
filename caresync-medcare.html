@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CareSync MedCare project overview: a multi-tenant healthcare practice management platform built with React, Spring Boot, PostgreSQL, and Firebase.">
+    <meta name="author" content="Bafokeng Khoali">
+    <meta name="theme-color" content="#3b3f87">
+    <link rel="canonical" href="https://bkresume.vercel.app/caresync-medcare.html">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="CareSync MedCare | Bafokeng Khoali">
+    <meta property="og:description" content="A multi-tenant healthcare practice management platform for clinic administration, patient care workflows, billing, and laboratory operations.">
+    <meta property="og:url" content="https://bkresume.vercel.app/caresync-medcare.html">
+    <title>CareSync MedCare | Bafokeng Khoali</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/shared-styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="/" class="navbar-brand"><span class="brand-mark" aria-hidden="true">BK</span> Bafokeng Khoali</a>
+            <ul class="nav-menu" id="primary-navigation">
+                <li><a href="/" class="nav-link">Home</a></li><li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="skills.html" class="nav-link">Skills</a></li><li><a href="projects.html" class="nav-link active">Projects</a></li>
+                <li><a href="portfolio.html" class="nav-link">Portfolio</a></li><li><a href="documents.html" class="nav-link">Documents</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <button class="mobile-toggle" type="button" aria-label="Toggle navigation" aria-controls="primary-navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+    <nav class="seo-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="projects.html">Projects</a></li><li aria-current="page">CareSync MedCare</li></ol></nav>
+    <header>
+        <div class="header-content">
+            <div class="hero-labels"><span>Healthcare Practice Management</span><span>Multi-Tenant Architecture</span><span>Full-Stack Platform</span></div>
+            <h1>CareSync MedCare</h1>
+            <h2>Connected workflows for modern healthcare practices</h2>
+            <p class="hero-intro">A multi-tenant platform designed to bring clinic administration, patient services, clinical documentation, billing, and laboratory workflows into one system.</p>
+            <div class="hero-actions">
+                <a href="https://caresync-medcare-9e0a5.web.app/" class="btn btn-primary" target="_blank" rel="noopener noreferrer"><i class="fas fa-globe"></i> Open Frontend</a>
+                <a href="https://github.com/bafokengBaffy/caresync-medcare-backend" class="btn btn-outline" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> Backend Source</a>
+            </div>
+        </div>
+    </header>
+    <main>
+        <section id="overview">
+            <div class="container">
+                <div class="section-title"><h2>Project Overview</h2><p>Role-based tools for patients, clinical teams, and practice administrators.</p></div>
+                <div class="row">
+                    <div class="card"><div class="card-icon"><i class="fas fa-user-injured"></i></div><h3>Patient Services</h3><p>Patient registration, profiles, records, documents, consent, referrals, appointments, and patient portal workflows.</p></div>
+                    <div class="card"><div class="card-icon"><i class="fas fa-stethoscope"></i></div><h3>Clinical Workflows</h3><p>Clinical notes and specialty workflows, including dental charts, eye exams, nursing and mental-health assessments, and lab results.</p></div>
+                    <div class="card"><div class="card-icon"><i class="fas fa-file-invoice-dollar"></i></div><h3>Billing & Operations</h3><p>Invoices, payments, refunds, medical-aid claims, service fees, finance reporting, and administrative controls.</p></div>
+                </div>
+            </div>
+        </section>
+        <section id="architecture" class="bg-light">
+            <div class="container">
+                <div class="section-title"><h2>Architecture & Technology</h2><p>A separately deployed React client backed by a Java service platform.</p></div>
+                <div class="row">
+                    <div class="card"><h3>Frontend</h3><p>React 18, TypeScript, Vite, Tailwind CSS, Radix UI, React Router, TanStack Query, Zustand, Firebase Authentication, and Axios.</p></div>
+                    <div class="card"><h3>Backend</h3><p>Java 21, Spring Boot, Spring Cloud Gateway, Spring Data/JPA, PostgreSQL, Firebase Admin token verification, and Flyway migrations.</p></div>
+                    <div class="card"><h3>Cloud Services</h3><p>Firebase Hosting and Authentication, Supabase PostgreSQL and Storage, RabbitMQ messaging, and Render service manifests. Firestore is used for selected integrations.</p></div>
+                    <div class="card"><h3>Service Modules</h3><p>Shared components and gateway, patient service, clinical service, billing service, laboratory service, and a payroll module whose API implementation is not confirmed.</p></div>
+                </div>
+                <div class="card" style="margin-top: 1.5rem;">
+                    <h3>Role-Based Access & Tenant Boundaries</h3>
+                    <p>Application routes and backend workflows are organized around patient, provider/clinician, reception, finance, tenant administrator, and platform administrator roles. Tenant-scoped access is part of the system design and should be validated with end-to-end security tests before production patient data is used.</p>
+                </div>
+            </div>
+        </section>
+        <section id="stage">
+            <div class="container">
+                <div class="section-title"><h2>Current Stage</h2><p>Active development with deployment infrastructure in place.</p></div>
+                <div class="card">
+                    <p>The codebase includes frontend screens, backend services, deployment configuration, and historical build/test evidence. Those artifacts do not establish that every feature is complete or that the public application and all service routes are currently healthy. The supplied project status notes describe patient-service routing errors and outstanding migration, integration, and end-to-end verification work.</p>
+                    <p>CareSync MedCare is not represented as certified HIPAA compliant. No formal compliance certification or complete production security assessment has been established.</p>
+                </div>
+                <div class="hero-actions" style="margin-top: 1.5rem;">
+                    <a href="https://caresync-medcare-9e0a5.web.app/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Visit Frontend</a>
+                    <a href="https://github.com/bafokengBaffy/caresync-medcare-backend" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Browse Backend Repository</a>
+                    <a href="projects.html" class="btn btn-outline">All Projects</a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="footer-content">
+            <div class="footer-social-links"><a href="https://github.com/Baffy-s-Computer-Solution/" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fab fa-github"></i></a><a href="https://www.linkedin.com/in/bafokeng-khoali-749337437/" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a><a href="mailto:khoalibafokeng6@gmail.com" title="Email"><i class="fas fa-envelope"></i></a></div>
+            <p>Ready to collaborate on your next project or discuss opportunities.</p><p class="copyright">&copy; <span id="year"></span> Bafokeng Khoali. All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="js/shared-nav.js"></script>
+</body>
+</html>
