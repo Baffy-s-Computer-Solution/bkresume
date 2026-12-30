@@ -142,89 +142,6 @@ const setFooterYear = () => {
 };
 
 /**
- * CONTACT FORM HANDLING
- * Uses Web3Forms for free form submission
- */
-const initContactForm = () => {
-    const form = document.getElementById('contact-form');
-    if (!form) return;
-
-    form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-
-        // Show loading state
-        const submitBtn = form.querySelector('button[type="submit"]');
-        const originalText = submitBtn.innerHTML;
-        submitBtn.disabled = true;
-        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
-
-        // Clear previous messages
-        const existingMsg = form.querySelector('.form-message');
-        if (existingMsg) existingMsg.remove();
-
-        try {
-            // Collect form data
-            const formData = new FormData(form);
-            const data = {
-                name: formData.get('name'),
-                email: formData.get('email'),
-                subject: formData.get('subject'),
-                message: formData.get('message'),
-                access_key: '73c1a6f9-58ba-4bb8-999f-e4a53edf2a8d' // Web3Forms access key
-            };
-
-            // Send to Web3Forms
-            const response = await fetch('https://api.web3forms.com/submit', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify(data)
-            });
-
-            const result = await response.json();
-
-            // Show success message
-            if (result.success) {
-                const successMsg = document.createElement('div');
-                successMsg.className = 'form-message success';
-                successMsg.innerHTML = '<i class="fas fa-check-circle"></i> Message sent successfully! I\'ll respond within 24 hours.';
-                form.insertBefore(successMsg, form.firstChild);
-
-                // Reset form
-                form.reset();
-
-                // Remove message after 5 seconds
-                setTimeout(() => {
-                    successMsg.style.animation = 'fadeInUp 0.5s ease reverse';
-                    setTimeout(() => successMsg.remove(), 500);
-                }, 5000);
-            } else {
-                throw new Error('Form submission failed');
-            }
-        } catch (error) {
-            // Show error message
-            const errorMsg = document.createElement('div');
-            errorMsg.className = 'form-message error';
-            errorMsg.innerHTML = '<i class="fas fa-exclamation-circle"></i> Failed to send message. Please try again or contact me directly at khoalibafokeng6@gmail.com';
-            form.insertBefore(errorMsg, form.firstChild);
-
-            console.error('Form submission error:', error);
-
-            // Remove message after 5 seconds
-            setTimeout(() => {
-                errorMsg.style.animation = 'fadeInUp 0.5s ease reverse';
-                setTimeout(() => errorMsg.remove(), 500);
-            }, 5000);
-        } finally {
-            // Restore button state
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = originalText;
-        }
-    });
-};
-
-/**
  * PARALLAX EFFECT ON SCROLL
  * Keep portrait layout stable; image transforms conflict with its entrance/hover animations.
  */
@@ -324,9 +241,6 @@ document.addEventListener('DOMContentLoaded', function() {
     initSmoothScroll();
     initStaggeredCards();
     initRippleEffect();
-    
-    // Forms
-    initContactForm();
     
     // Navigation
     initPageTransitions();

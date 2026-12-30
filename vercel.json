@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    { "source": "/about.html", "destination": "/#about", "permanent": true },
+    { "source": "/skills.html", "destination": "/#skills", "permanent": true },
+    { "source": "/projects.html", "destination": "/#projects", "permanent": true },
+    { "source": "/portfolio.html", "destination": "/#projects", "permanent": true },
+    { "source": "/portfolio-loan.html", "destination": "/#projects", "permanent": true },
+    { "source": "/portfolio-water.html", "destination": "/#projects", "permanent": true },
+    { "source": "/caresync-medcare.html", "destination": "/#experience", "permanent": true },
+    { "source": "/certifications.html", "destination": "/#education", "permanent": true },
+    { "source": "/documents.html", "destination": "/#documents", "permanent": true },
+    { "source": "/contact.html", "destination": "/#contact", "permanent": true }
+  ]
+}
