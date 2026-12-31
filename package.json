@@ -19,10 +19,5 @@
     "type": "git",
     "url": "https://github.com/Baffy-s-Computer-Solution/bkresume.git"
   },
-  "scripts": {
-    "build": "tailwindcss -i ./css/tailwind-input.css -o ./css/tailwind.css --minify"
-  },
-  "devDependencies": {
-    "tailwindcss": "^3.4.17"
-  }
+  "private": true
 }
